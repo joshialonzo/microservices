@@ -1,0 +1,22 @@
+"""Tu solucion. Implementa los metodos; no cambies las firmas."""
+
+
+class InMemoryDB:
+    def __init__(self):
+        pass
+
+    def set(self, record_id, field, value):
+        """Guarda un campo de un registro. Sobrescribe si ya existia."""
+        raise NotImplementedError
+
+    def get(self, record_id, field):
+        """Devuelve el valor, o None si el registro o el campo no existen."""
+        raise NotImplementedError
+
+    def delete(self, record_id, field):
+        """True si existia y lo borro, False si no existia."""
+        raise NotImplementedError
+
+    def exists(self, record_id):
+        """True solo si el registro tiene al menos un campo."""
+        raise NotImplementedError
