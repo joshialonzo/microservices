@@ -1,0 +1,45 @@
+class InMemoryDB:
+    """Simulacro martes 15-dic. Implementa nivel por nivel; ver README.md."""
+
+    def __init__(self):
+        raise NotImplementedError
+
+    # Nivel 1
+    def set(self, record_id, field, value):
+        raise NotImplementedError
+
+    def get(self, record_id, field):
+        raise NotImplementedError
+
+    def delete(self, record_id, field):
+        raise NotImplementedError
+
+    def exists(self, record_id):
+        raise NotImplementedError
+
+    # Nivel 2
+    def scan(self, record_id, prefix):
+        raise NotImplementedError
+
+    # Nivel 3
+    def set_with_ttl(self, record_id, field, value, timestamp, ttl):
+        raise NotImplementedError
+
+    def get_at(self, record_id, field, timestamp):
+        raise NotImplementedError
+
+    def delete_at(self, record_id, field, timestamp):
+        raise NotImplementedError
+
+    def exists_at(self, record_id, timestamp):
+        raise NotImplementedError
+
+    def scan_at(self, record_id, prefix, timestamp):
+        raise NotImplementedError
+
+    # Nivel 4
+    def backup(self, timestamp):
+        raise NotImplementedError
+
+    def restore(self, backup_timestamp, current_timestamp):
+        raise NotImplementedError
