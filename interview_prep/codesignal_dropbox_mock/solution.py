@@ -13,10 +13,17 @@ class InMemoryDB:
         return self._db.get(record_id, {}).get(field)
 
     def delete(self, record_id, field):
-        raise NotImplementedError
+        """True si existia y lo borro, False si no existia."""
+        record = self.get(record_id, field)
+        if record is None:
+            return False
+
+        del self._db.get(record_id, {})[field]
+        return True
 
     def exists(self, record_id):
-        raise NotImplementedError
+        """True solo si el registro tiene al menos un campo."""
+        return bool(self._db.get(record_id, {}))
 
     # Nivel 2
     def scan(self, record_id, prefix):
