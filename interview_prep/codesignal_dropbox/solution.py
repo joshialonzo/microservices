@@ -1,6 +1,7 @@
 """Tu solucion. Implementa los metodos; no cambies las firmas."""
 
 
+# This DB is a dictionary where key is the primary key and value is the actual row
 class InMemoryDB:
     def __init__(self):
         pass
