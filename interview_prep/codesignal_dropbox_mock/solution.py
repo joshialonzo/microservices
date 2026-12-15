@@ -4,10 +4,17 @@ class InMemoryDB:
     def __init__(self):
         self._db = dict()
 
-    # Nivel 1
-    def set(self, record_id, field, value):
+    def set_field(self, record_id, field, value):
         record = self._db.setdefault(record_id, {})
         record[field] = value
+
+    # Nivel 1
+    def set(self, record_id, field, value):
+        self.set_field(record_id, field, value)
+        record = self._db.setdefault(record_id, {})
+        if "ttl" in record or "timestamp" in record:
+            del record["timestamp"]
+            del record["ttl"]
 
     def get(self, record_id, field):
         return self._db.get(record_id, {}).get(field)
@@ -40,10 +47,25 @@ class InMemoryDB:
 
     # Nivel 3
     def set_with_ttl(self, record_id, field, value, timestamp, ttl):
-        raise NotImplementedError
+        self.set_field(record_id, "timestamp", timestamp)
+        self.set_field(record_id, "ttl", ttl)
+        self.set_field(record_id, field, value)
 
     def get_at(self, record_id, field, timestamp):
-        raise NotImplementedError
+        record = self._db.get(record_id, {})
+        if not record:
+            return None
+
+        record_timestamp = record.get("timestamp")
+        record_ttl = record.get("ttl")
+
+        if record_timestamp is None or record_ttl is None:
+            return record.get(field)
+
+        if timestamp < record_timestamp + record_ttl:
+            return record.get(field)
+        else:
+            return None
 
     def delete_at(self, record_id, field, timestamp):
         raise NotImplementedError
