@@ -27,7 +27,16 @@ class InMemoryDB:
 
     # Nivel 2
     def scan(self, record_id, prefix):
-        raise NotImplementedError
+        if not self.exists(record_id):
+            return []
+
+        matches = []
+        record = self._db.get(record_id)
+        for key, value in record.items():
+            if prefix in key:
+                matches.append(f"{key}({value})")
+        matches.sort()
+        return matches
 
     # Nivel 3
     def set_with_ttl(self, record_id, field, value, timestamp, ttl):
