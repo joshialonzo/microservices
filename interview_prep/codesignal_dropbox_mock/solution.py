@@ -2,14 +2,15 @@ class InMemoryDB:
     """Simulacro martes 15-dic. Implementa nivel por nivel; ver README.md."""
 
     def __init__(self):
-        raise NotImplementedError
+        self._db = dict()
 
     # Nivel 1
     def set(self, record_id, field, value):
-        raise NotImplementedError
+        record = self._db.setdefault(record_id, {})
+        record[field] = value
 
     def get(self, record_id, field):
-        raise NotImplementedError
+        return self._db.get(record_id, {}).get(field)
 
     def delete(self, record_id, field):
         raise NotImplementedError
