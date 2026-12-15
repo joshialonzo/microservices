@@ -4,7 +4,7 @@
 # This DB is a dictionary where key is the primary key and value is the actual row
 class InMemoryDB:
     def __init__(self):
-        pass
+        self._db = dict()
 
     def set(self, record_id, field, value):
         """Guarda un campo de un registro. Sobrescribe si ya existia."""
