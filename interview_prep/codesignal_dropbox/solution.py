@@ -8,14 +8,12 @@ class InMemoryDB:
 
     def set(self, record_id, field, value):
         """Guarda un campo de un registro. Sobrescribe si ya existia."""
-        record = self._db.get(record_id)
-        if record is None: record = dict()
+        record = self._db.setdefault(record_id, {})
         record[field] = value
-        self._db[record_id] = record
 
     def get(self, record_id, field):
         """Devuelve el valor, o None si el registro o el campo no existen."""
-        raise NotImplementedError
+        return self._db.get(record_id, {}).get(field)
 
     def delete(self, record_id, field):
         """True si existia y lo borro, False si no existia."""
