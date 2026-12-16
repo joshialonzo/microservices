@@ -68,7 +68,27 @@ class InMemoryDB:
             return None
 
     def delete_at(self, record_id, field, timestamp):
-        raise NotImplementedError
+        record = self._db.get(record_id, {})
+        if record is None:
+            return False
+
+        _field = record.get(field)
+        if _field is None:
+            return False
+
+        record_timestamp = record.get("timestamp")
+        record_ttl = record.get("ttl")
+
+        unbounded = record_timestamp is None or record_ttl is None
+        if unbounded:
+            del record[field]
+            return True
+
+        alive = timestamp < record_timestamp + record_ttl
+        del record[field]
+        if alive:
+            return True
+        return False
 
     def exists_at(self, record_id, timestamp):
         record = self._db.get(record_id, {})
