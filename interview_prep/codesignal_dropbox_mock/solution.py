@@ -71,7 +71,20 @@ class InMemoryDB:
         raise NotImplementedError
 
     def exists_at(self, record_id, timestamp):
-        raise NotImplementedError
+        record = self._db.get(record_id, {})
+        if not record:
+            return False
+
+        record_timestamp = record.get("timestamp")
+        record_ttl = record.get("ttl")
+        if record_timestamp is None or record_ttl is None:
+            return True
+
+        alive = timestamp < record_timestamp + record_ttl
+        if not alive:
+            return False
+
+        return True
 
     def scan_at(self, record_id, prefix, timestamp):
         raise NotImplementedError
