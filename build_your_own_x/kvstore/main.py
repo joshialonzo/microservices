@@ -11,10 +11,10 @@ class KVStore:
 
     def delete(self, record_id, field):
         # True si existía, False si no
-        field = self.get(record_id, field)
-        if field is None:
+        record = self._store.get(record_id)
+        if record is None or field not in record:
             return False
-        del self._store[record_id][field]
+        del record[field]
         return True
 
     def exists(self, record_id):
